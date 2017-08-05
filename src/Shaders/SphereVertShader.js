@@ -159,16 +159,15 @@ float pnoise(vec3 P, vec3 rep)
   return 2.2 * n_xyz;
 }
 
-float turbulence( vec3 p ) {
-    float w = 100.0;
-    float t = -.5;
-    for (float f = 1.0 ; f <= 10.0 ; f++ ){
-        float power = pow( 2.0, f );
-        t += abs( pnoise( vec3( power * p ), vec3( 10.0, 10.0, 10.0 ) ) / power );
-    }
-    return t;
+float turbulence(vec3 p) {
+  float w = 100.0;
+  float t = -.5;
+  for (float f = 1.0 ; f <= 10.0 ; f++ ){
+      float power = pow( 2.0, f );
+      t += abs( pnoise( vec3( power * p ), vec3( 10.0, 10.0, 10.0 ) ) / power );
+  }
+  return t;
 }
-
 
 // START
 uniform float time;
@@ -224,9 +223,9 @@ void main() {
 
   vUv = uv;
 
-    noise = turbulence( 0.01 * position + normal + time * 1.0);
-    vec3 displacement = vec3( (position.x ) * noise  , position.y * noise ,position.z * noise  );
-  newPosition =  (position + normal  ) + displacement ;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4( newPosition , 1.0 );
+  noise = turbulence(0.01 * position + normal + time * 0.8);
+  vec3 displacement = vec3((position.x) * noise, position.y * noise, position.z * noise);
+  newPosition =  (position + normal) + displacement;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(newPosition, 1.0);
 }
 `;
