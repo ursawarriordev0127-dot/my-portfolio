@@ -2,7 +2,7 @@ import React from 'react';
 import styled, { keyframes } from 'styled-components';
 import { Transition } from 'react-transition-group';
 import Anchor from '../components/Anchor';
-import Button from '../components/Button';
+import { RouterButton } from '../components/Button';
 import DecoderText from '../components/DecoderText';
 import Svg from '../utils/Svg';
 import ProfileImg from '../assets/profile.jpg';
@@ -46,7 +46,14 @@ const Profile = ({
         <ProfileContent>
           <ProfileColumn>
             <ProfileText status={status} />
-            <Button secondary style={{marginTop: 20}} icon="send">Send me a message</Button>
+            <RouterButton
+              secondary
+              to="/contact"
+              style={{marginTop: 20}}
+              icon="send"
+            >
+              Send me a message
+            </RouterButton>
           </ProfileColumn>
           <ProfileColumn>
             <ProfileTag status={status}>

@@ -12,6 +12,7 @@ const Intro = ({
   disciplines,
   disciplineIndex,
   hideScrollIndicator,
+  backgroundLoaded,
 }) => (
   <IntroContent innerRef={sectionRef} id={id}>
     <Transition
@@ -23,7 +24,7 @@ const Intro = ({
         <Fragment>
           <IntroBackground
             innerRef={threeCanvas}
-            status={appearStatus}
+            isLoaded={backgroundLoaded}
           />
           <IntroText>
             <IntroName>
@@ -90,17 +91,12 @@ const IntroBackground = styled.div`
   canvas {
     position: absolute;
     animation-duration: 3s;
-    animation-delay: 0.5s;
     animation-timing-function: ${props => props.theme.curveFastoutSlowin};
     animation-fill-mode: forwards;
     opacity: 0;
 
-    ${props => props.status === 'entering' &&`
+    ${props => props.isLoaded &&`
       animation-name: ${AnimBackgroundFade};
-    `}
-
-    ${props => props.status === 'entered' &&`
-      opacity: 1;
     `}
   }
 `;

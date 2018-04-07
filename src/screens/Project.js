@@ -240,8 +240,8 @@ const ProjectTitle = styled.h2`
   margin-bottom: 16px;
   padding: 0;
   color: ${props => props.theme.colorText(1)};
-  transition: all 0.6s ${props => props.theme.curveFastoutSlowin} 0.4s;
-  transform: translate3d(0, 10px, 0);
+  transition: all 0.8s ${props => props.theme.curveFastoutSlowin} 0.4s;
+  transform: translate3d(0, 40px, 0);
   opacity: 0;
 
   ${props => (props.status === 'entering' ||
@@ -260,8 +260,8 @@ const ProjectDescription = styled.p`
   line-height: 1.4;
   color: ${props => props.theme.colorText(0.8)};
   margin-bottom: 38px;
-  transition: all 0.6s ${props => props.theme.curveFastoutSlowin} 0.6s;
-  transform: translate3d(0, 10px, 0);
+  transition: all 0.8s ${props => props.theme.curveFastoutSlowin} 0.6s;
+  transform: translate3d(0, 40px, 0);
   opacity: 0;
 
   ${props => (props.status === 'entering' ||
@@ -276,8 +276,8 @@ const ProjectDescription = styled.p`
 `;
 
 const ProjectButton = styled.div`
-  transition: all 0.6s ${props => props.theme.curveFastoutSlowin} 0.8s;
-  transform: translate3d(0, 10px, 0);
+  transition: all 0.8s ${props => props.theme.curveFastoutSlowin} 0.8s;
+  transform: translate3d(0, 40px, 0);
   opacity: 0;
 
   ${props => (props.status === 'entering' ||
@@ -343,7 +343,9 @@ const ProjectPhone = styled.div`
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: all 0.4s ${props => props.theme.curveFastoutSlowin};
+  transition-duration: 1s;
+  transition-timing-function: ${props => props.theme.curveFastoutSlowin};
+  transition-property: transform, opacity;
   width: 100%;
   max-width: 100%;
   flex: 1 0 100%;
@@ -351,7 +353,8 @@ const ProjectPhone = styled.div`
   ${props => props.first ?`
     left: calc(50% - 140px);
     top: -120px;
-    transform: translate3d(0, -80px, 0);
+    transform: translate3d(0, 80px, 0);
+    transition-delay: 0s;
 
     @media (max-width: ${Media.tablet}) {
       left: calc(50% - 48px);
@@ -361,6 +364,7 @@ const ProjectPhone = styled.div`
     left: calc(-50% + 20px);
     top: 120px;
     transform: translate3d(0, 80px, 0);
+    transition-delay: 0.2s;
 
     @media (max-width: ${Media.tablet}) {
       left: calc(-50% + 40px);
@@ -372,12 +376,6 @@ const ProjectPhone = styled.div`
     props.status === 'entered') &&`
     transform: translate3d(0, 0, 0);
     opacity: 1;
-    transition-delay: 0.4s;
-    transition-duration: 1s;
-
-    @media (max-width: ${Media.tablet}) {
-      transform: translate3d(0, 0, 0);
-    }
   `}
 `;
 
