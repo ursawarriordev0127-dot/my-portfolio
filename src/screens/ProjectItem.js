@@ -9,7 +9,7 @@ import phone from '../assets/phone.png';
 import phoneLarge from '../assets/phone-large.png';
 import phonePlaceholder from '../assets/phone-placeholder.png';
 
-const Project = ({
+const ProjectItem = ({
   id,
   visible,
   sectionRef,
@@ -23,18 +23,18 @@ const Project = ({
   buttonText,
   buttonLink,
 }) => (
-  <ProjectSection index={index} innerRef={sectionRef} id={id}>
-    <ProjectContent>
+  <ProjectItemSection index={index} innerRef={sectionRef} id={id}>
+    <ProjectItemContent>
       <Transition mountOnEnter in={visible} timeout={0}>
         {(status) => (
           <React.Fragment>
-            <ProjectDetails>
-              <ProjectIndex status={status}>
-                <ProjectIndexNumber status={status}>{index}</ProjectIndexNumber>
-              </ProjectIndex>
-              <ProjectTitle status={status}>{title}</ProjectTitle>
-              <ProjectDescription status={status}>{description}</ProjectDescription>
-              <ProjectButton status={status}>
+            <ProjectItemDetails>
+              <ProjectItemIndex status={status}>
+                <ProjectItemIndexNumber status={status}>{index}</ProjectItemIndexNumber>
+              </ProjectItemIndex>
+              <ProjectItemTitle status={status}>{title}</ProjectItemTitle>
+              <ProjectItemDescription status={status}>{description}</ProjectItemDescription>
+              <ProjectItemButton status={status}>
                 {buttonLink ?
                   <LinkButton
                     href={buttonLink}
@@ -46,51 +46,51 @@ const Project = ({
                   </LinkButton>
                   : <Button iconRight="arrowRight">{buttonText}</Button>
                 }
-              </ProjectButton>
-            </ProjectDetails>
-            <ProjectPreview>
+              </ProjectItemButton>
+            </ProjectItemDetails>
+            <ProjectItemPreview>
               {imageType === 'laptop' &&
-                <ProjectPreviewContentLaptop>
-                  <ProjectImageLaptop
+                <ProjectItemPreviewContentLaptop>
+                  <ProjectItemImageLaptop
                     status={status}
                     srcSet={imageSrc[0]}
                     alt={imageAlt[0]}
                     placeholder={imagePlaceholder[0]}
                     blur={10}
                   />
-                  <ProjectImageLaptopSvg status={status} icon="projects" />
-                </ProjectPreviewContentLaptop>
+                <ProjectItemImageLaptopSvg status={status} icon="projects" />
+                </ProjectItemPreviewContentLaptop>
               }
               {imageType === 'phone' &&
-                <ProjectPreviewContentPhone>
-                  <ProjectPhoneImageSvg status={status} icon="projects" />
+                <ProjectItemPreviewContentPhone>
+                  <ProjectItemPhoneImageSvg status={status} icon="projects" />
                   {imageSrc && imageSrc.map((src, index) => (
-                    <ProjectPhone first={index === 0} status={status} key={`img_${index}`}>
-                      <ProjectPhoneFrame
+                    <ProjectItemPhone first={index === 0} status={status} key={`img_${index}`}>
+                      <ProjectItemPhoneFrame
                         srcSet={`${phone} 1x, ${phoneLarge} 2x`}
                         alt=""
                         role="presentation"
                         placeholder={phonePlaceholder}
                       />
-                      <ProjectPhoneImage
+                    <ProjectItemPhoneImage
                         srcSet={imageSrc[index]}
                         alt={imageAlt[index]}
                         placeholder={imagePlaceholder[index]}
                       />
-                    </ProjectPhone>
+                  </ProjectItemPhone>
                   ))}
-                </ProjectPreviewContentPhone>
+                </ProjectItemPreviewContentPhone>
               }
-            </ProjectPreview>
+            </ProjectItemPreview>
           </React.Fragment>
         )}
       </Transition>
-    </ProjectContent>
-  </ProjectSection>
+    </ProjectItemContent>
+  </ProjectItemSection>
 );
 
 
-const ProjectSection = styled.section`
+const ProjectItemSection = styled.section`
   min-height: 100vh;
   height: 100vh;
   width: 100vw;
@@ -125,16 +125,18 @@ const ProjectSection = styled.section`
   @media (max-width: ${Media.mobile}) {
     padding-left: 25px;
     padding-right: 25px;
+    padding-bottom: 100px;
+    margin-bottom: 0;
     overflow-x: hidden;
   }
 
   @media (max-width: ${Media.mobile}), (max-height: ${Media.mobile}) {
-    padding: 0 ${props => props.theme.spacingOuter.mobile};
-    top: 0;
+    padding-right: ${props => props.theme.spacingOuter.mobile};
+    padding-left: ${props => props.theme.spacingOuter.mobile};
   }
 `;
 
-const ProjectContent = styled.div`
+const ProjectItemContent = styled.div`
   width: 100%;
   max-width: 1000px;
   display: flex;
@@ -144,7 +146,7 @@ const ProjectContent = styled.div`
   grid-template-columns: 43% 55%;
   grid-column-gap: 2%;
 
-  ${ProjectSection}:nth-child(2n + 1) & {
+  ${ProjectItemSection}:nth-child(2n + 1) & {
     grid-template-columns: 55% 40%;
   }
 
@@ -157,17 +159,17 @@ const ProjectContent = styled.div`
     flex-direction: column-reverse;
     height: auto;
 
-    ${ProjectSection}:nth-child(2n + 1) & {
+    ${ProjectItemSection}:nth-child(2n + 1) & {
       grid-template-columns: 100%;
     }
   }
 `;
 
-const ProjectDetails = styled.div`
+const ProjectItemDetails = styled.div`
   flex: 0 0 410px;
   max-width: 410px;
 
-  ${ProjectSection}:nth-child(2n + 1) & {
+  ${ProjectItemSection}:nth-child(2n + 1) & {
     order: 2;
   }
 
@@ -179,7 +181,7 @@ const ProjectDetails = styled.div`
   }
 `;
 
-const ProjectPreview = styled.div`
+const ProjectItemPreview = styled.div`
   flex: 0 1 auto;
   position: relative;
   display: flex;
@@ -190,7 +192,7 @@ const ProjectPreview = styled.div`
   width: 100%;
 `;
 
-const ProjectPreviewContentPhone = styled.div`
+const ProjectItemPreviewContentPhone = styled.div`
   position: relative;
   height: 100%;
   width: 100%;
@@ -200,7 +202,7 @@ const ProjectPreviewContentPhone = styled.div`
   min-height: 600px;
 `;
 
-const ProjectPreviewContentLaptop = styled.div`
+const ProjectItemPreviewContentLaptop = styled.div`
   position: relative;
 
   @media (max-width: ${Media.tablet}) {
@@ -211,7 +213,7 @@ const ProjectPreviewContentLaptop = styled.div`
 `;
 
 
-const ProjectIndex = styled.div`
+const ProjectItemIndex = styled.div`
   position: relative;
   display: flex;
   align-items: center;
@@ -241,7 +243,7 @@ const ProjectIndex = styled.div`
   `}
 `;
 
-const ProjectIndexNumber = styled.span`
+const ProjectItemIndexNumber = styled.span`
   font-size: 16px;
   font-weight: 500;
   color: ${props => props.theme.colorPrimary(1)};
@@ -258,7 +260,7 @@ const ProjectIndexNumber = styled.span`
   `}
 `;
 
-const ProjectTitle = styled.h2`
+const ProjectItemTitle = styled.h2`
   font-size: 42px;
   font-weight: 500;
   line-height: 1.2;
@@ -283,7 +285,7 @@ const ProjectTitle = styled.h2`
   }
 `;
 
-const ProjectDescription = styled.p`
+const ProjectItemDescription = styled.p`
   font-size: 18px;
   line-height: 1.4;
   color: ${props => props.theme.colorText(0.8)};
@@ -305,7 +307,7 @@ const ProjectDescription = styled.p`
   }
 `;
 
-const ProjectButton = styled.div`
+const ProjectItemButton = styled.div`
   transition-property: transform, opacity;
   transition-timing-function: ${props => props.theme.curveFastoutSlowin};
   transition-duration: 0.8s;
@@ -319,7 +321,7 @@ const ProjectButton = styled.div`
   `}
 `;
 
-const ProjectImageLaptop = styled(ProgressiveImage)`
+const ProjectItemImageLaptop = styled(ProgressiveImage)`
   width: 160%;
   transition-property: transform, opacity;
   transition-duration: 1s;
@@ -344,7 +346,7 @@ const ProjectImageLaptop = styled(ProgressiveImage)`
   }
 `;
 
-const ProjectImageLaptopSvg = styled(Svg)`
+const ProjectItemImageLaptopSvg = styled(Svg)`
   position: absolute;
   bottom: -40px;
   right: -200px;
@@ -368,7 +370,7 @@ const ProjectImageLaptopSvg = styled(Svg)`
   }
 `;
 
-const ProjectPhone = styled.div`
+const ProjectItemPhone = styled.div`
   position: relative;
   display: flex;
   align-items: center;
@@ -409,7 +411,7 @@ const ProjectPhone = styled.div`
   `}
 `;
 
-const ProjectPhoneFrame = styled(ProgressiveImage)`
+const ProjectItemPhoneFrame = styled(ProgressiveImage)`
   position: absolute;
 
   @media (max-width: ${Media.tablet}) {
@@ -417,7 +419,7 @@ const ProjectPhoneFrame = styled(ProgressiveImage)`
   }
 `;
 
-const ProjectPhoneImage = styled(ProgressiveImage)`
+const ProjectItemPhoneImage = styled(ProgressiveImage)`
   box-shadow: 0 0 0 2px #1C1C1C;
   position: relative;
   top: -14px;
@@ -434,7 +436,7 @@ const ProjectPhoneImage = styled(ProgressiveImage)`
   }
 `;
 
-const ProjectPhoneImageSvg = styled(Svg)`
+const ProjectItemPhoneImageSvg = styled(Svg)`
   position: absolute;
   transform: translateY(260px);
   width: 600px;
@@ -456,4 +458,4 @@ const ProjectPhoneImageSvg = styled(Svg)`
   }
 `;
 
-export default Project;
+export default ProjectItem;
